@@ -1,82 +1,100 @@
-# Site de materiais — Workspace Integrado
+# 🗂️ Workspace Integrado — Portal de Materiais da Oficina
 
-Página única, estática, com a identidade do site de inscrição. Sem formulário, sem API e sem banco de dados.
+<p align="center">
+  <a href="https://materiaisosm.vercel.app/">
+    <img src="https://img.shields.io/badge/Acessar%20Portal-materiaisosm.vercel.app-2148C8?style=for-the-badge&logo=vercel&logoColor=white" alt="Materiais Online" />
+  </a>
+  <a href="https://forms-oficina.vercel.app/">
+    <img src="https://img.shields.io/badge/Inscri%C3%A7%C3%B5es-forms--oficina.vercel.app-0F2D5F?style=for-the-badge" alt="Formulário de Inscrição" />
+  </a>
+</p>
 
-## Estrutura
+<p align="center">
+  <img src="https://img.shields.io/badge/HTML5-Sem%C3%A2ntico%20Nativo-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5" />
+  <img src="https://img.shields.io/badge/CSS3-Glassmorphism%20%26%20A11y-1572B6?style=for-the-badge&logo=css&logoColor=white" alt="CSS3" />
+  <img src="https://img.shields.io/badge/JavaScript-ES6+%20Progressivo-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript" />
+  <img src="https://img.shields.io/badge/SVG-Ícones%20Inline-FFB13B?style=for-the-badge&logo=svg&logoColor=black" alt="SVG" />
+  <img src="https://img.shields.io/badge/Seguran%C3%A7a-CSP%20Estrita-10B981?style=for-the-badge" alt="CSP" />
+  <img src="https://img.shields.io/badge/Vercel-Static%20Deploy-000000?style=for-the-badge&logo=vercel&logoColor=white" alt="Vercel" />
+</p>
 
+> Portal estático de acompanhamento prático e download de materiais da oficina **"Workspace Integrado: Organizando Projetos e Alinhando Negócios com o Notion"** (disciplina de **Organização, Sistemas e Métodos — IFBA → UESB**).
+
+---
+
+## 🎯 Sobre o Projeto
+
+Construído em conjunto com o **[Sistema de Inscrições (`FormsOficina`)](https://github.com/jpedro-io/FormsOficina)**, este portal resolve a entrega didática durante e após o encontro presencial: em vez de enviar anexos soltos ou expor os rascunhos internos da equipe no Notion, reúne **os 10 blocos da oficina**, a **ficha prática da empresa fictícia (*Clínica Vida Plena*)** e os atalhos de inscrição e avaliação em uma página rápida, acessível e 100% funcional até com JavaScript desativado.
+
+---
+
+## ✨ Funcionalidades e Decisões de Interface
+
+- 🔟 **Os 10 Blocos Expansíveis (`<details>` / `<summary>`):** cada etapa da oficina abre com clique, toque ou teclado (`Enter` / `Espaço`), apresentando o objetivo em linguagem direta, o que acontece na prática e o entregável final.
+- 🪟 **Camada de Vidro (*Glassmorphism*) com Custo Controlado:**
+  - *Vidro escuro* nas seções de navegação e índice; *vidro claro* (contraste `16,7:1`) nos textos longos de leitura e materiais;
+  - Em telas menores que `900px`, congela a deriva do fundo e reduz o `backdrop-filter` para preservar bateria e fluidez em celulares intermediários.
+- ♿ **Acessibilidade Exemplar:** respeita `prefers-reduced-motion`, `prefers-reduced-transparency` e `prefers-contrast: more` (trocando superfícies translúcidas por cores sólidas automaticamente), além de manter contraste mínimo auditado acima da **WCAG AA**.
+- 📊 **Barra de Progresso de Leitura & Navegação Reativa:** indica visualmente o avanço pela página, destaca a seção atual com `aria-current` e copia links com confirmação instantânea.
+- 🔐 **Zero Coleta de Dados & CSP Máxima:** `form-action 'none'`, `frame-ancestors 'none'` e ausência total de estilos inline no HTML — todas as animações dinâmicas usam apenas variáveis via CSSOM para respeitar `style-src 'self'`.
+
+---
+
+## 🛠️ Linguagens, Ferramentas e Tecnologias Utilizadas
+
+Cada elemento técnico foi desenhado sem bibliotecas externas para alcançar carregamento imediato e zero manutenção:
+
+| Linguagem / Ferramenta | Categoria | Para que foi usada no projeto |
+| :--- | :--- | :--- |
+| **HTML5 (`<details>`, ARIA, Caminhos Relativos)** | Marcação Semântica | Estrutura completa de página única (`index.html`) usando elementos interativos nativos e caminhos relativos, garantindo que o site funcione igual via `file://`, subdiretório ou domínio raiz. |
+| **CSS3 (Custom Properties, Backdrop Filter & Media Queries)** | Estilização & Acessibilidade | Tokens de cor (`#2148C8`, `#17358F`, `#111317`), sistema duplo de vidro sem sombras pesadas, breakpoints em `900px` e `560px` e adaptações automáticas de movimento, transparência e alto contraste (`styles.css`). |
+| **JavaScript (ES6+ Progressivo)** | Aprimoramento de UX | Entrada escalonada dos cartões (`IntersectionObserver`), cabeçalho reativo ao rolar, barra superior de leitura, brilho sutil guiado por ponteiro fino em desktops e cópia de link para a área de transferência (`app.js`). |
+| **SVG Inline** | Iconografia | Ícones vetoriais ultraleves de download e link externo embutidos diretamente no documento, evitando carregamento de pacotes de fontes de ícones. |
+| **PDF Institucional (`materiais/`)** | Recurso Didático | Hospedagem direta da ficha de estudo de caso (`ficha-clinica-vida-plena.pdf`) usada pelos participantes durante a dinâmica prática no Notion. |
+| **Vercel (`vercel.json`)** | Segurança & Hospedagem | Entrega global via CDN e injeção declarativa dos cabeçalhos HTTP de segurança (`Content-Security-Policy`, `X-Content-Type-Options`, `Referrer-Policy` e `Permissions-Policy`). |
+
+---
+
+## 🚀 Como Usar e Rodar Localmente
+
+Como o projeto utiliza apenas padrões web nativos com caminhos relativos, não há `npm install` nem etapa de compilação:
+
+1. **Clone o repositório:**
+   ```bash
+   git clone https://github.com/jpedro-io/MateriaisOsm.git
+   cd MateriaisOsm
+   ```
+
+2. **Abra diretamente ou sirva por HTTP:**
+   - **Modo direto:** dê duplo clique em `index.html` no seu gerenciador de arquivos.
+   - **Servidor local (opcional):**
+     ```bash
+     python3 -m http.server 8000
+     # abra http://localhost:8000
+     ```
+
+3. **Publicação na Vercel:**  
+   Importe o repositório com *Framework Preset: Other*, *Build Command* vazio e *Output Directory: `.`*. O arquivo `vercel.json` aplica automaticamente todas as políticas de segurança.
+
+---
+
+## 📂 Estrutura do Projeto
+
+```text
+MateriaisOsm/
+├── index.html                           # Página única com abertura, 10 blocos, materiais, avaliação e equipe
+├── styles.css                           # Design tokens, camadas de vidro, responsividade e regras de acessibilidade
+├── app.js                               # Animações conscientes, barra de leitura, destaque de seção e avisos
+├── assets/
+│   ├── card-divulgacao.jpg              # Arte oficial de divulgação da oficina (alta resolução + versão 480px)
+│   └── ifba-logo-branco.png             # Identidade visual institucional no cabeçalho e favicon
+├── materiais/
+│   └── ficha-clinica-vida-plena.pdf     # Estudo de caso prático utilizado em sala pelos alunos
+└── vercel.json                          # Cabeçalhos rígidos de segurança HTTP (CSP, nosniff, Permissions-Policy)
 ```
-index.html                          página única com as seções ancoradas
-styles.css                          tokens, layout, cartões, botões e breakpoints (900 px e 560 px)
-app.js                              entrada em sequência, cabeçalho reativo, barra de leitura, brilho do ponteiro, seção atual e avisos
-vercel.json                         cabeçalhos de segurança (CSP, nosniff, Referrer-Policy, Permissions-Policy)
-assets/card-divulgacao.jpg          card oficial (06/11, 14h30)
-assets/ifba-logo-branco.png         logo do IFBA branco, usado só no cabeçalho e no favicon
-materiais/ficha-clinica-vida-plena.pdf  ficha da empresa fictícia usada na prática guiada
-```
 
-## Links externos publicados
+---
 
-Apenas estes três, todos abrindo em nova aba:
+## 👤 Autor
 
-- Inscrição: https://forms-oficina.vercel.app
-- Avaliação (Google Forms): https://docs.google.com/forms/d/e/1FAIpQLSf3szuUv0lMTmQ0No0h2M58MtUDjAt1Ikq2Wccn9To1Xn9Zdw/viewform
-- PDF das demonstrações (Drive): https://drive.google.com/file/d/14tuvN_hMzmJAOq1V8ip7QSevkIUVrEZ2/view
-
-As páginas do Notion são material interno da equipe: **não** aparecem no site e não há link para elas. Cada cartão de bloco abre, no próprio site, um resumo escrito a partir do conteúdo atual das páginas do Notion (objetivo, o que acontece e o que fica). Os logos do IFBA também não são oferecidos para download — o logo branco serve apenas ao cabeçalho.
-
-## Seções da página
-
-1. Abertura com o card, data, local e os botões de inscrição
-2. O que a oficina ensina (+ faixa com data, horário e local)
-3. Os 10 blocos (cartões expansíveis, sem link para o Notion)
-4. Materiais da prática (baixar, abrir no Drive, copiar link)
-5. Avaliação
-6. Ministrantes e apoiadores
-7. Rodapé
-
-## Camada de vidro (visual geral)
-
-- **Fundo fixo** (`.backdrop`): cinco retângulos girados e desfocados atrás de toda a página, só com as cores do projeto (#2148C8, #193BA8, #17358F, #111317). É o que dá função ao vidro: como a camada é fixa, os painéis passam por cima dela ao rolar.
-- **Dois tipos de vidro:** escuro (véu branco translúcido + texto branco) em cabeçalho, blocos, ensina, avaliação e rodapé; claro (quase opaco, texto na tinta) em materiais e equipe, onde a leitura é longa e o logo precisa ficar nítido.
-- **Sem sombra:** profundidade só pelo desfoque, pela borda de 1 px mais clara e pelo reflexo na borda superior (cor chapada).
-- **Botões principais em cor sólida** (inscrição, avaliação, baixar ficha, abrir no Drive): nunca em vidro, para manter contraste e alvo de toque.
-- **Custo controlado:** o desfoque de fundo fica nos painéis, não em cada um dos 10 cartões; abaixo de 900 px o fundo fica parado e com menos desfoque. O bloco só ganha véu e borda.
-
-## Movimento
-
-1. Entrada em sequência: seções com fade + subida de 280 ms; os 10 blocos em cascata de 40 ms.
-2. Fundo vivo: deriva de 33 a 40 s por ciclo, pausada quando a aba fica oculta.
-3. Cabeçalho reativo: o vidro ganha opacidade depois de 12 px de rolagem e o indicador desliza entre as âncoras.
-4. Brilho que segue o ponteiro nos painéis (só em ponteiro fino; no celular não existe).
-5. Feedback de toque de 100 ms e progresso fino no botão de baixar; o botão Copiar link troca o ícone por uma confirmação.
-6. Barra de progresso de leitura no topo, em cor sólida.
-
-Tudo isso desliga em `prefers-reduced-motion`; `prefers-reduced-transparency` e `prefers-contrast: more` trocam o vidro por superfícies sólidas, e há reserva sólida para navegador sem `backdrop-filter` (com o prefixo `-webkit-` no CSS).
-
-## Decisões de interface
-
-- Retângulos desfocados só na abertura; o resto da página alterna azul chapado e fundo claro.
-- Navegação com quatro rótulos curtos (Início, Blocos, Materiais, Avaliação) em uma linha a partir de 360 px, com `aria-current` na seção atual.
-- Número do bloco grande, para servir de referência durante a fala do ministrante.
-- Cada bloco é um `<details>`/`<summary>` nativo: abre com clique, toque, Enter ou Espaço, anuncia o estado expandido/recolhido e funciona sem JavaScript. Dentro dele ficam o objetivo em linguagem de aluno, a lista do que acontece e, quando existe, a frase que resume o que fica do bloco.
-- Vários blocos podem ficar abertos ao mesmo tempo; a grade usa `align-items: start` para que um cartão aberto não estique o vizinho.
-- Ícones em SVG inline, apenas dois: download e link externo. Nenhuma biblioteca.
-- Três estados: aviso de download iniciado, aviso com alternativa quando algo falha e confirmação ao copiar o link.
-- A página continua completa sem JavaScript; o JS só acrescenta movimento, destaque da seção e avisos — e nunca escreve `style` no HTML (a CSP tem `style-src 'self'`), só propriedades via CSSOM.
-- Contraste conferido nos piores casos do fundo: texto branco a 88% sobre o azul mais claro do fundo = 5,5:1; realce #d2dcff = 4,9:1; tinta sobre o vidro claro = 16,7:1.
-
-## Caminhos relativos
-
-O `index.html` referencia `styles.css`, `app.js`, `assets/` e `materiais/` com caminho relativo (sem barra inicial). Assim a página abre igual em três situações: duplo clique no arquivo (file://), pasta publicada em subdiretório e raiz do projeto na Vercel.
-
-## Publicação na Vercel
-
-1. `vercel` na raiz desta pasta, ou arraste a pasta em vercel.com/new.
-2. Framework preset: **Other**. Build command: vazio. Output directory: `.` (a raiz do projeto).
-3. Não há variável de ambiente nem função serverless.
-
-## Notas
-
-  O único download além da ficha é a ficha em si e o card de divulgação, cujo link discreto fica no topo, ao lado dos botões principais — a arte já aparece em tamanho grande na abertura, então não há seção só para repeti-la.
-- O texto alternativo descreve cada imagem; os botões de download informam formato e tamanho antes do clique.
-- Nada é gravado: o site não recebe dados de ninguém.
+Desenvolvido por **João Pedro Campos Rocha** ([`@jpedro-io`](https://github.com/jpedro-io)) · Bacharelado em Sistemas de Informação — **IFBA Campus Vitória da Conquista**.
